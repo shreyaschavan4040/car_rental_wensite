@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Booking Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Logout -->
+        <div class="header">
+            <h1 class="page-title">CAR Booking Management</h1>
+            <div class="user-section">
+                <span>Welcome, Admin</span>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Recent Bookings Section -->
+        <div class="section-header">
+            <h2>Recent Bookings</h2>
+            <a href="#" class="view-all">
+                View All <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+        
+        <table class="bookings-table">
+            <thead>
+                <tr>
+                    <th>BOOKING ID</th>
+                    <th>CUSTOMER</th>
+                    <th>CAR</th>
+                    <th>DATE</th>
+                    <th>AMOUNT</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#BK001</td>
+                    <td>Rajesh Kumar</td>
+                    <td>Toyota Fortuner</td>
+                    <td>Jan 15, 2025</td>
+                    <td>¥12,000</td>
+                    <td><span class="status-badge status-continue">Continue!</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-cancel" title="Cancel Order" onclick="openCancelModal('BK001')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Additional rows can be added here -->
+                <tr>
+                    <td>#BK002</td>
+                    <td>Priya Sharma</td>
+                    <td>Honda City</td>
+                    <td>Jan 18, 2025</td>
+                    <td>¥8,500</td>
+                    <td><span class="status-badge status-continue">Continue!</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-cancel" title="Cancel Order" onclick="openCancelModal('BK002')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Cars Status Section -->
+        <div class="section-header">
+            <h2>Cars Status</h2>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stats-card card-available">
+                <div class="stats-title">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i> Available
+                </div>
+                <div class="stats-value">18</div>
+                <div class="stats-subtitle">Ready for booking</div>
+            </div>
+            
+            <div class="stats-card card-booked">
+                <div class="stats-title">
+                    <i class="fas fa-calendar-check" style="color: #3b82f6;"></i> Booked
+                </div>
+                <div class="stats-value">7</div>
+                <div class="stats-subtitle">Currently in use</div>
+            </div>
+            
+            <div class="stats-card card-maintenance">
+                <div class="stats-title">
+                    <i class="fas fa-tools" style="color: #f59e0b;"></i> Maintenance
+                </div>
+                <div class="stats-value">5</div>
+                <div class="stats-subtitle">Under maintenance</div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions Section -->
+        <div class="section-header">
+            <h2>Quick Actions</h2>
+        </div>
+        
+        <div class="quick-actions-card">
+            <div class="actions-grid">
+                <a href="#" class="action-btn">
+                    <div class="action-icon icon-add">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <span class="action-text">Add New Car</span>
+                </a>
+                
+                <a href="#" class="action-btn">
+                    <div class="action-icon icon-user">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <span class="action-text">Add User</span>
+                </a>
+                
+                <a href="#" class="action-btn">
+                    <div class="action-icon icon-report">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <span class="action-text">Generate Report</span>
+                </a>
+                
+                <a href="#" class="action-btn">
+                    <div class="action-icon icon-settings">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <span class="action-text">Settings</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Car Booking System © 2025 | Dashboard v2.1</p>
+        </div>
+    </div>
+    
+    <!-- Cancel Order Modal -->
+    <div class="modal" id="cancelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Cancel Booking</h3>
+                <p>Are you sure you want to cancel booking <span id="bookingIdText" style="font-weight: 600;">#BK001</span>?</p>
+                <p style="color: #ef4444; margin-top: 10px;">
+                    <i class="fas fa-exclamation-triangle"></i> This action cannot be undone.
+                </p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel-modal" onclick="closeCancelModal()">No, Keep It</button>
+                <button class="btn-confirm" onclick="confirmCancel()">Yes, Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./js/dashboard.js">
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Rent-A-Ride</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./assits/6906970-removebg-preview.png" alt="Rent-A-Ride Logo">
+            <span class="logo-text">Rent-A-Ride</span>
+        </div>
+        <div class="auth-buttons">
+            <a href="index.html" class="btn btn-outline"><i class="fas fa-home"></i> Home</a>
+            <a href="register.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="login-container">
+            <!-- Left Side - Branding -->
+            <div class="login-left">
+                <!-- Floating Elements -->
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                
+                <div class="login-logo">
+                    <img src="assits/6906970-removebg-preview.png" alt="Rent-A-Ride Logo">
+                    <h1>Rent-A-Ride</h1>
+                </div>
+                
+                <h2>Welcome Back!</h2>
+                <p>Sign in to access your account and continue your journey with premium car rentals.</p>
+                
+                <ul class="login-features">
+                    <li>
+                        <i class="fas fa-bolt"></i>
+                        <span>Quick access to your bookings</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure & encrypted login</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-star"></i>
+                        <span>Member-only discounts & offers</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-history"></i>
+                        <span>View your rental history</span>
+                    </li>
+                </ul>
+                
+                <div class="login-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8★</span>
+                        <span class="stat-label">Customer Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Form -->
+            <div class="login-right">
+                <div class="login-form-container">
+                    <div class="login-header">
+                        <h2>Sign In to Your Account</h2>
+                        <p class="login-subtitle">Enter your credentials to continue</p>
+                    </div>
+                    
+                    <form id="login-form">
+                        <!-- Email Field -->
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="validation-message" id="email-error"></div>
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div class="form-group">
+                            <label for="password"><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="validation-message" id="password-error"></div>
+                        </div>
+                        
+                        <!-- Form Options -->
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#forgot-password" class="forgot-password" id="forgot-password-btn">
+                                Forgot Password?
+                            </a>
+                        </div>
+                        
+                        <!-- Login Button -->
+                        <button type="submit" class="btn-login-submit" id="login-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </button>
+                    </form>
+                    
+                    <!-- Two-Factor Authentication -->
+                    <div class="two-factor-auth" id="two-factor-auth">
+                        <h4><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</h4>
+                        <p>Enter the 6-digit code sent to your email</p>
+                        <div class="otp-container" id="otp-container">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5">
+                            <input type="text" class="otp-input" maxlength="1" data-index="6">
+                        </div>
+                        <div class="otp-resend">
+                            Didn't receive code? <a href="#" id="resend-otp">Resend</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Login -->
+                    <div class="login-divider">
+                        <span>or continue with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="btn-social google" id="google-login">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="btn-social facebook" id="facebook-login">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Login (Demo Users) -->
+                    <div class="quick-login">
+                        <h4>Quick Login (Demo)</h4>
+                        <div class="quick-login-options">
+                            <div class="quick-user" data-email="user@demo.com" data-password="demo123">
+                                <i class="fas fa-user"></i>
+                                <span>Regular User</span>
+                            </div>
+                            <div class="quick-user" data-email="admin@demo.com" data-password="admin123">
+                                <i class="fas fa-user-shield"></i>
+                                <span>Admin User</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Registration Redirect -->
+                    <div class="registration-redirect">
+                        Don't have an account? 
+                        <a href="register.html">Create one here</a>
+                    </div>
+                    
+                    <!-- Back to Home -->
+                    <div class="back-home">
+                        <a href="index.html">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </a>
+                    </div>
+                    
+                    <!-- Security Tips -->
+                    <div class="security-tips">
+                        <h4><i class="fas fa-info-circle"></i> Security Tips</h4>
+                        <ul>
+                            <li>Never share your password with anyone</li>
+                            <li>Make sure you're on the official Rent-A-Ride website</li>
+                            <li>Log out after each session, especially on shared devices</li>
+                            <li>Use strong, unique passwords</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgot-password-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Reset Password</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your email address and we'll send you instructions to reset your password.</p>
+                <div class="form-group">
+                    <label for="reset-email">Email Address</label>
+                    <input type="email" id="reset-email" placeholder="Enter your email">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="send-reset-link">Send Reset Link</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

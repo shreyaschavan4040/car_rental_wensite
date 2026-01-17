@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars - Rent-A-Ride</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cars.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./assits/6906970-removebg-preview.png" alt="Rent-A-Ride Logo">
+            <span class="logo-text">Rent-A-Ride</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="cars.html" class="active"><i class="fas fa-car"></i> Cars</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar"></i> Book Now</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-login"><i class="fas fa-user"></i> guest</a>
+            <a href="login.html" class="btn btn-primary"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <section class="cars-section">
+        <div class="container">
+            <div class="cars-header">
+                <h1>Our Car Collection</h1>
+                <p>Choose from our wide selection of premium vehicles</p>
+                
+                <div class="filter-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search cars..." id="search-cars">
+                    </div>
+                    
+                    <div class="filters">
+                        <select id="car-type">
+                            <option value="">All Types</option>
+                            <option value="suv">SUV</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="hatchback">Hatchback</option>
+                            <option value="luxury">Luxury</option>
+                        </select>
+                        
+                        <select id="price-range">
+                            <option value="">Price Range</option>
+                            <option value="0-2000">Under ₹2000</option>
+                            <option value="2000-4000">₹2000 - ₹4000</option>
+                            <option value="4000+">Over ₹4000</option>
+                        </select>
+                        
+                        <select id="transmission">
+                            <option value="">Transmission</option>
+                            <option value="automatic">Automatic</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cars-grid">
+                <!-- Car cards will be loaded dynamically -->
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <span class="page-number active">1</span>
+                <span class="page-number">2</span>
+                <span class="page-number">3</span>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/cars.js"></script>
+</body>
+</html>
